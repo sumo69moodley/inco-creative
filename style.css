@@ -827,3 +827,16 @@ em{font-style:normal;color:var(--orange)}
 @media (max-width:640px){
   .cc-actions .btn{flex:1 1 100%;justify-content:center}
 }
+
+/* ---------- Back to top (sits just above WhatsApp) ---------- */
+.to-top{position:fixed;right:28px;bottom:94px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;color:#fff;background:rgba(8,22,31,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px -8px rgba(0,0,0,.6);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s,background .3s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--orange)}
+.to-top:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.tt-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tt-ring circle{fill:none;stroke-width:2;stroke:rgba(255,255,255,.14)}
+.tt-ring .tt-progress{stroke:var(--orange);stroke-linecap:round;stroke-dasharray:138.2;stroke-dashoffset:138.2;transition:stroke-dashoffset .15s linear}
+.to-top:hover .tt-progress{stroke:#fff}
+.tt-arrow{width:18px;height:18px;position:relative;transition:transform .3s var(--ease)}
+.to-top:hover .tt-arrow{transform:translateY(-2px)}
+@media (max-width:640px){.to-top{right:28px;bottom:92px}}

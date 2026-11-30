@@ -305,3 +305,26 @@
     btn.replaceWith(f);
   }));
 })();
+
+// ---------- Back to top (with scroll-progress ring) ----------
+(function () {
+  const btn = document.querySelector('.to-top');
+  if (!btn) return;
+  const ring = btn.querySelector('.tt-progress');
+  const LEN = 138.2; // 2πr for r=22
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const y = scrollY;
+    btn.classList.toggle('show', y > 600);
+    if (ring) ring.style.strokeDashoffset = (LEN * (1 - (max > 0 ? Math.min(y / max, 1) : 0))).toFixed(1);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+  btn.addEventListener('click', () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const first = document.querySelector('.brand');
+    first && first.focus({ preventScroll: true });
+  });
+})();
