@@ -36,7 +36,7 @@ NAV = [
     ("home", "index.html", "Home"),
     ("services", "services.html", "Services"),
     ("work", "work.html", "Work"),
-    ("hub", "creative-hub.html", "The Hub"),
+    ("hub", "https://incocreativehub.co.za/", "The Hub"),  # external: the Hub has its own site
     ("about", "about.html", "About"),
     ("clients", "clients.html", "Clients"),
     ("blog", "blog.html", "Blog"),
@@ -302,7 +302,8 @@ def header(active):
                 f'<div class="drop-menu">{sub}<a href="services.html" class="drop-all">All services →</a></div></div>'
             )
         else:
-            items.append(f'<a href="{href}"{cur}>{label}</a>')
+            ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+            items.append(f'<a href="{href}"{cur}{ext}>{label}</a>')
     return f'''<header class="site-header" id="top">
   <div class="container header-inner">
     <a href="index.html" class="brand" aria-label="iNCO Creative home">
@@ -344,7 +345,7 @@ def footer():
       <a href="about.html">About</a>
       <a href="work.html">Work</a>
       <a href="clients.html">Clients</a>
-      <a href="creative-hub.html">iNCO Creative Hub</a>
+      <a href="https://incocreativehub.co.za/" target="_blank" rel="noopener">iNCO Creative Hub</a>
       <a href="blog.html">Blog</a>
       <a href="internships.html">Internships</a>
       <a href="contact.html">Say hello</a>
