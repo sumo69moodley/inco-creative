@@ -7,7 +7,7 @@
     'digital-design-branding': 'digital-design-branding.html', 'graphic-design-branding': 'digital-design-branding.html',
     'social-media-marketing': 'social-media-marketing.html', 'video-production': 'video-production.html', 'videos': 'video-production.html',
     'web-design-development': 'web-design-development.html', 'clients': 'clients.html', 'contact-us': 'contact.html', 'contact': 'contact.html',
-    'inco-creative-hub': 'creative-hub.html', 'portfolio-of-work': 'work.html', 'inco-blog': 'blog.html', 'blog': 'blog.html',
+    'inco-creative-hub': 'https://incocreativehub.co.za/', 'portfolio-of-work': 'work.html', 'inco-blog': 'blog.html', 'blog': 'blog.html',
     'internships': 'internships.html', 'privacy-policy': 'privacy-policy.html', 'data-processing-policy': 'data-processing-policy.html',
     'multimedia-terms': 'multimedia-terms.html', 'graphic-web-design-ts-cs': 'graphic-web-design-terms.html', 'digital-marketing-agency': 'index.html'
   };

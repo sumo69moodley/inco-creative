@@ -11,7 +11,6 @@ A premium, conversion-focused redesign of [incocreative.com](https://incocreativ
 | Social Media Marketing | `social-media-marketing.html` |
 | Video Production | `video-production.html` |
 | Web Design & Development | `web-design-development.html` |
-| iNCO Creative Hub (studios, gallery, pricing tabs, FAQ) | `creative-hub.html` |
 | Work / portfolio | `work.html` |
 | About (Talent) | `about.html` |
 | Clients (logo wall) | `clients.html` |
