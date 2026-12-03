@@ -52,10 +52,12 @@
   window.__reveal();
   document.querySelectorAll('.peace-hand').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
-  // Process steps: numbers fade in one by one, then the dots pulse
+  // Process steps: boxes slide in one by one, then the dots pulse
   document.querySelectorAll('.steps').forEach(steps => {
     if (!('IntersectionObserver' in window)) return;
     steps.classList.add('steps-anim');
+    // the step boxes use their own sequence, not the generic scroll reveal
+    steps.querySelectorAll('.step.reveal').forEach(s => { s.classList.remove('reveal'); s.style.transitionDelay = ''; });
     const so = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { steps.classList.add('go'); so.disconnect(); }
     }, { threshold: 0.3 });
