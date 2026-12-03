@@ -275,6 +275,24 @@ em{font-style:normal;color:var(--orange)}
 .step:hover span{-webkit-text-stroke-color:var(--orange)}
 .step h4{font-size:1.3rem}
 .step p{color:var(--muted);font-size:.95rem;margin:0}
+/* Process numbers: fade in one at a time, then the orange dots pulse */
+.steps-anim:not(.go) .step span{opacity:0}
+.steps.go .step span{animation:stepNumIn .9s var(--ease) both}
+.steps.go .step:nth-child(1) span{animation-delay:.35s}
+.steps.go .step:nth-child(2) span{animation-delay:.85s}
+.steps.go .step:nth-child(3) span{animation-delay:1.35s}
+.steps.go .step:nth-child(4) span{animation-delay:1.85s}
+.steps.go .step::before{animation:stepDotPulse 2.4s ease-out infinite}
+.steps.go .step:nth-child(1)::before{animation-delay:2.8s}
+.steps.go .step:nth-child(2)::before{animation-delay:3.05s}
+.steps.go .step:nth-child(3)::before{animation-delay:3.3s}
+.steps.go .step:nth-child(4)::before{animation-delay:3.55s}
+@keyframes stepNumIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes stepDotPulse{
+  0%{box-shadow:0 0 0 6px rgba(238,96,32,.15),0 0 0 0 rgba(238,96,32,.6),0 0 6px rgba(238,96,32,.4)}
+  45%{box-shadow:0 0 0 6px rgba(238,96,32,.22),0 0 0 14px rgba(238,96,32,0),0 0 18px rgba(238,96,32,.85)}
+  100%{box-shadow:0 0 0 6px rgba(238,96,32,.15),0 0 0 14px rgba(238,96,32,0),0 0 6px rgba(238,96,32,.4)}
+}
 
 /* ---------- About ---------- */
 .about{background:linear-gradient(135deg,#0B3E3E 0%,var(--night) 75%);overflow:hidden}
@@ -363,6 +381,7 @@ em{font-style:normal;color:var(--orange)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none;filter:none}
+  .steps-anim:not(.go) .step span{opacity:1}
   .caption .chapter,.caption .hero-sub{opacity:1;transform:none;filter:none}
   .caption .line>span{transform:none}
   .caption:not(.is-active){visibility:hidden}

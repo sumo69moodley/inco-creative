@@ -52,6 +52,16 @@
   window.__reveal();
   document.querySelectorAll('.peace-hand').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
+  // Process steps: numbers fade in one by one, then the dots pulse
+  document.querySelectorAll('.steps').forEach(steps => {
+    if (!('IntersectionObserver' in window)) return;
+    steps.classList.add('steps-anim');
+    const so = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { steps.classList.add('go'); so.disconnect(); }
+    }, { threshold: 0.3 });
+    so.observe(steps);
+  });
+
   // Portfolio filter
   document.querySelectorAll('.filter[data-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
